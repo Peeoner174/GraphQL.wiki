@@ -1,0 +1,1 @@
+GraphQL APIs only expose a single endpoint and the consumer of the API can specify precisely what data they need.
