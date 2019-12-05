@@ -10,3 +10,25 @@ GraphQL Позволяет получить все необходимые дан
 Объединять какие-то конкретные виды запросов с аргументами в typeAlias или в фрагменты 
 Фрагменты похожи на функции любого языка программирования. С помощью них можно избежать кусков повторяющейся выборки в запросах
 Для запросов, которые изменяют какие данные на сервере, существует ключевое поле mutation, такие запросы возвращают обновленные данные. Для возвращаемых данных такого запроса также можно указать конкретные поля, которые ожидает получить клиент.
+Any client can use this schema to construct queries for any subset of data, including primitive fields and nested object references and lists.
+A GraphQL fragment lets you build multiple fields, and include them in multiple queries. You can think of it as functions in programming languages, that are reusable units.
+fragment Name on TypeName {
+  field1
+  field2
+  field3
+}
+
+{
+  googleRepo: repository(owner: "google", name: "WebFundamentals") {
+    name
+    owner {
+      ...ownerInfo //fragment
+    }
+  }
+  facebookRepo: repository(owner: "facebook", name: "react") {
+    name
+    owner {
+     ...ownerInfo //fragment
+    }
+  }
+}
