@@ -68,6 +68,7 @@ query HeroForEpisode($ep: Episode!) {
 Просто же три точки означает вызов данного фрагмента, как вызов функции. С ключевым словом fragment -- объявление фрагмента
 
 Объявление:
+запросить сущности типа OTPResult, и вернуть поля oneTimeLogin, nextBackoffTime
 fragment GQOTPResult on OTPResult {
     oneTimeLogin
     nextBackoffTime
