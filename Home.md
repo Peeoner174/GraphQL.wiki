@@ -64,3 +64,18 @@ query HeroForEpisode($ep: Episode!) {
 }
 
 Фрагмент hero запрашивает Character, character -- это интерфейс. внутри такого фрагмента можно построить условия какие поля возвращать взависимости от типа к которому мы обращаемся в конкретной данной ситуации, в данном примере, если в качестве аргумента фрагменту будет передан энтити типа Droid, то вернется его name, primaryFunction; человек -- name, height. 
+
+Просто же три точки означает вызов данного фрагмента, как вызов функции. С ключевым словом fragment -- объявление фрагмента
+
+Объявление:
+fragment GQOTPResult on OTPResult {
+    oneTimeLogin
+    nextBackoffTime
+} 
+
+Вызов:
+mutation sendOTP($phone: PhoneNumber!) {
+    makeOTP(phone: $phone) {
+        ...GQOTPResult
+    }
+}
